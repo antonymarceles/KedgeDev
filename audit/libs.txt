@@ -1,0 +1,9 @@
+twilio-video|Twilio: access tokens minted server-side only; room names and grants scoped so users can't join another tenant's room; tracks and rooms disconnected on unmount
+twilio|Twilio: credentials server-side only; webhook signatures validated
+tldraw|tldraw: imported/pasted content and stored snapshots treated as untrusted; editor instances disposed on unmount
+katex|KaTeX: `trust` option not enabled for user content; `maxExpand`/size limits set for user input
+marked|marked: output sanitized (e.g. DOMPurify) before rendering as HTML
+react-markdown|react-markdown: no `rehype-raw` on user content without sanitization
+stripe|Stripe: webhook signatures verified; prices/amounts computed server-side, never trusted from the client
+openai|LLM calls: per-tenant rate/cost limits, timeouts, prompt-injection handling, output validated before use
+@anthropic-ai/sdk|LLM calls: per-tenant rate/cost limits, timeouts, prompt-injection handling, output validated before use

@@ -1,0 +1,11 @@
+## Supabase (data layer + backend)
+- **Migration tool:** new file in `supabase/migrations/` (create with `supabase migration new <name>`). RLS enabled and policies for every operation in the same migration.
+- **Apply new migrations locally:** `supabase migration up` (applies only the migrations that the local database does not have; no reset). Use `supabase db reset` only when a build edits its own migration after it was applied, or when `migration up` cannot apply it.
+- **Data-layer tests:** pgTAP in `supabase/tests/`. Changed files only: `supabase test db <test files>`. All: `supabase test db`.
+- **Types:** regenerate with `supabase gen types typescript --local` into the project's existing generated types file.
+- **Local database lock:** run each of the commands above, and each test that connects to local Supabase, as `bash .claude/workflow/dblock.sh run <slug> -- <command>`.
+- **Backend:** Edge Functions in `supabase/functions/` (Deno). Tests: `deno test` (find existing test layout first). Verify the caller's JWT and tenant membership server-side; validate input with zod; the service-role key never reaches the client.
+- **Tenant policies** derive the tenant from `auth.uid()` server-side, never from a client-supplied value.
+- **Forbidden:** `supabase db push`, `supabase db pull`, `supabase functions deploy`, `supabase secrets set`, `supabase link`, `supabase config push`, `supabase migration repair`, `supabase gen types --project-id`, `supabase stop` (it stops the shared local database; `--no-backup` deletes its data), and any command with `--linked`, `--db-url`, `--project-ref` or a remote database URL. In build worktrees, a guard hook blocks these.
+- **Deploy order:** `supabase secrets set ...` → `supabase db push` → `supabase functions deploy <names>` → frontend.
+- **Run specific tests:** pgTAP: `supabase test db <files>` (older CLIs without path support: `supabase test db`). Deno: `deno test <files> --filter "<test name>"` with the same permission flags the existing tests use.

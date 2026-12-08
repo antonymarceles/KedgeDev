@@ -1,0 +1,4 @@
+# Local packages and scratch output: keep out of the repo
+Claude outputs/
+*.zip
+.DS_Store
