@@ -1,4 +1,4 @@
-# KedgeDev — Process Development for AI Projects
+# KedgeDev: Process Development for AI Projects
 
 > A **kedge** is a small anchor. A crew sets it ahead of the ship and pulls the ship forward to it: one controlled step at a time, and steady in rough water. KedgeDev does the same for AI-assisted development.
 >
@@ -120,7 +120,7 @@ Many good tools help with AI-assisted development. Most of them focus on one par
 
 | Item | Version | Needed for |
 |---|---|---|
-| macOS or Linux | — | Everything. On Windows, use WSL (Windows Subsystem for Linux). |
+| macOS or Linux | Any | Everything. On Windows, use WSL (Windows Subsystem for Linux). |
 | [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) CLI (`claude`) | current | All commands. The installer also uses it to add the design-review plugin and to write project notes. |
 | git | 2.31 or newer | Install, worktrees |
 | Node.js | 18 or newer | Install (ECC setup) |
